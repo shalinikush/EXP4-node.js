@@ -1,0 +1,41 @@
+Objective:
+To build a RESTful API using Express.js that manages a collection of playing cards. The goal was to understand API routing, handling different HTTP methods, and performing CRUD-like operations in a Node.js backend.
+
+
+
+What I Did:
+Set up Node.js project
+Initialized a Node.js project using npm init -y.
+Installed Express.js to handle HTTP requests.
+Created an Express server (server.js)
+Defined an in-memory array of playing cards with fields: id, suit, value.
+Configured middleware express.json() to parse JSON data.
+Implemented REST API routes
+GET /cards → returns all cards.
+GET /cards/:id → returns a specific card by its ID.
+POST /cards → adds a new card with given suit and value.
+DELETE /cards/:id → deletes a card by ID.
+Tested API Endpoints
+Used browser for GET requests (/cards, /cards/:id).
+Used Postman / curl for POST and DELETE requests.
+Verified correct JSON responses (like adding Jack of Clubs, deleting Ace of Hearts).
+
+
+
+
+How I Did It
+Created project folder and opened in VS Code.
+Wrote the Express server code in server.js.
+Ran the server with npm start (or nodemon).
+Sent requests through browser/Postman to check functionality.
+Observed JSON output and confirmed correct behavior.
+
+
+
+
+Learning Outcomes 
+Understood how to create a REST API using Express.js.
+Learned how to handle HTTP methods (GET, POST, DELETE).
+Practiced sending/receiving JSON data between client and server.
+Experienced routing and data manipulation in Node.js.
+Gained knowledge of testing APIs using browser and Postman.
