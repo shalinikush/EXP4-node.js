@@ -1,0 +1,116 @@
+Project Title
+Concurrent Ticket Booking System with Seat Locking and Confirmation
+
+
+
+Objective
+The main objective of this project was to build a ticket booking system in Node.js and Express.js that can safely handle concurrent seat reservation requests. We aimed to implement a seat locking mechanism to prevent race conditions and double bookings during simultaneous requests.
+
+
+
+What I Did
+
+Setup Environment
+
+Created a Node.js + Express.js server.
+
+Defined endpoints to view, lock, and confirm seats.
+
+In-Memory Seat Data Structure
+
+Used an array/object to represent seats.
+
+Each seat has three states:
+
+Available → Free to book.
+
+Locked → Temporarily held for a user (expires after 1 minute).
+
+Booked → Permanently confirmed.
+
+Implemented Seat Locking Logic
+
+When a user tries to lock a seat:
+
+If it’s available → lock granted.
+
+If it’s already locked or booked → error returned.
+
+Added an auto-expiry timer (1 minute). After that, the lock is released if not confirmed.
+
+Booking Confirmation
+
+A seat can only be confirmed if:
+
+The same user has already locked it.
+
+It hasn’t expired.
+
+If successful → seat state changes to "Booked".
+
+Concurrent Handling
+
+Tested API with simultaneous requests (using tools like Postman runner / multiple curl calls).
+
+Verified that no two users can book the same seat at the same time.
+
+Error & Success Responses
+
+Returned clear messages like:
+
+ “Seat locked successfully.”
+
+ “Booking confirmed.”
+
+ “Seat already locked.”
+
+ “Seat already booked.”
+
+ “Cannot confirm seat without lock.”
+
+
+
+
+How I Did It
+
+Created API Endpoints:
+
+GET /seats → View available/locked/booked seats.
+
+POST /lock/:seatId → Lock a seat for a user.
+
+POST /confirm/:seatId → Confirm booking for locked seat.
+
+Designed a Seat Manager module:
+
+Stores seat state in memory.
+
+Implements timers for auto-expiry.
+
+Added Middleware & Validation:
+
+Checked seat status before locking/booking.
+
+Handled concurrent requests safely.
+
+Tested Concurrent Requests:
+
+Ran multiple booking attempts at the same time.
+
+Confirmed that only the first request succeeded while others failed with proper error messages.
+
+
+
+
+
+Learning Outcomes
+
+Understood how to manage in-memory state in Node.js applications.
+
+Learned how to design a seat locking mechanism to avoid race conditions.
+
+Practiced handling concurrent API requests.
+
+Gained experience in error handling & response design.
+
+Understood the importance of lock expiry timers for real-world booking systems.
